@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>Final Gift</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(180deg, #0a0a2e, #1a0a2e, #0a0a2e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .final-container {
+            text-align: center;
+            color: white;
+            max-width: 700px;
+            width: 100%;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Gift Box */
+        .gift-wrapper {
+            margin-bottom: 30px;
+        }
+
+        .gift-box {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 15px;
+            position: relative;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        .gift-box .box {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            border-radius: 15px;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(245, 87, 108, 0.3);
+            transition: all 0.6s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform-style: preserve-3d;
+        }
+
+        .gift-box .box .gift-icon {
+            font-size: 4rem;
+            position: relative;
+            z-index: 2;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .gift-box .box::before {
+            content: '';
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25px;
+            height: 35px;
+            background: #ffd700;
+            border-radius: 5px 5px 0 0;
+            box-shadow: 0 -5px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .gift-box .box::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 16px;
+            height: 100%;
+            background: #ffd700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .gift-box:hover .box {
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(245, 87, 108, 0.5);
+        }
+
+        .gift-box.opened .box {
+            transform: rotateY(180deg) scale(1.1);
+            box-shadow: 0 30px 80px rgba(245, 87, 108, 0.6);
+        }
+
+        .gift-hint {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        /* Letter Reveal */
+        .letter-reveal {
+            display: none;
+            animation: fadeInUp 1s forwards;
+            margin-top: 20px;
+        }
+
+        .letter-reveal.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .handwritten-letter {
+            background: #fff8f0;
+            padding: 40px 35px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: letterAppear 0.8s ease forwards;
+            margin-bottom: 30px;
+        }
+
+        @keyframes letterAppear {
+            0% {
+                transform: scale(0.8) rotate(-3deg);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .handwritten-letter::before {
+            content: '✧';
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            color: #ffd700;
+        }
+
+        .handwritten-letter .letter-title {
+            color: #2d1b3d;
+            font-size: 1.8rem;
+            font-family: 'Georgia', serif;
+            margin-bottom: 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .handwritten-letter .letter-body {
+            color: #3d2a1e;
+            font-size: 1.1rem;
+            line-height: 2;
+            font-family: 'Georgia', serif;
+            text-align: left;
+        }
+
+        .handwritten-letter .letter-body p {
+            margin-bottom: 12px;
+        }
+
+        .handwritten-letter .letter-body .signature {
+            font-size: 1.5rem;
+            margin-top: 25px;
+            text-align: right;
+            font-style: italic;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Final Message - IMPROVED */
+        .final-message {
+            margin: 30px 0 20px;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .final-message .heart-icon {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 15px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+
+        .final-message .main-title {
+            font-size: 3.5rem;
+            line-height: 1.4;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ffecd2, #fcb69f, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300% 300%;
+            animation: gradientMove 4s ease-in-out infinite;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .final-message .main-title .highlight {
+            display: block;
+            font-size: 4.5rem;
+            margin: 5px 0;
+        }
+
+        .final-message .belated-text {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 20px;
+            letter-spacing: 2px;
+        }
+
+        .final-message .belated-text .cake-emoji {
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Buttons */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .restart-btn {
+            padding: 14px 30px;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        .restart-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.02);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .share-btn {
+            padding: 14px 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        .share-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Lanterns */
+        .lanterns-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .lantern {
+            position: absolute;
+            bottom: -100px;
+            width: 40px;
+            height: 50px;
+            background: radial-gradient(ellipse at center, #ff6b6b, #ff4757);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: floatUp linear infinite;
+            opacity: 0.6;
+            box-shadow: 0 0 30px rgba(255, 107, 107, 0.2);
+        }
+
+        .lantern::before {
+            content: '✦';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            color: #ffd700;
+        }
+
+        .lantern::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% {
+                transform: translateY(-120vh) rotate(20deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .final-container {
+                padding: 10px;
+            }
+
+            .gift-box {
+                width: 150px;
+                height: 150px;
+            }
+
+            .gift-box .box .gift-icon {
+                font-size: 3rem;
+            }
+
+            .handwritten-letter {
+                padding: 25px 20px;
+            }
+
+            .handwritten-letter .letter-title {
+                font-size: 1.4rem;
+            }
+
+            .handwritten-letter .letter-body {
+                font-size: 0.95rem;
+            }
+
+            .handwritten-letter .letter-body .signature {
+                font-size: 1.2rem;
+            }
+
+            .final-message .main-title {
+                font-size: 2.5rem;
+            }
+
+            .final-message .main-title .highlight {
+                font-size: 3.2rem;
+            }
+
+            .final-message .heart-icon {
+                font-size: 3rem;
+            }
+
+            .final-message .belated-text {
+                font-size: 1rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .final-message .main-title {
+                font-size: 2rem;
+            }
+
+            .final-message .main-title .highlight {
+                font-size: 2.8rem;
+            }
+
+            .handwritten-letter .letter-body {
+                font-size: 0.85rem;
+                line-height: 1.8;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Lanterns -->
+    <div class="lanterns-container" id="lanterns"></div>
+
+    <div class="final-container">
+        <!-- Gift Box -->
+        <div class="gift-wrapper">
+            <div class="gift-box" id="giftBox" onclick="openGift()">
+                <div class="box">
+                    <span class="gift-icon">🎁</span>
+                </div>
+            </div>
+            <p class="gift-hint">✨ Tap to open your final gift ✨</p>
+        </div>
+
+        <!-- Letter Reveal -->
+        <div class="letter-reveal" id="letterReveal">
+            <!-- Handwritten Letter -->
+            <div class="handwritten-letter">
+                <div class="letter-title">💌 A Letter for You</div>
+                <div class="letter-body">
+                    <p>Dear Friend,</p>
+                    <p>From the moment we met, you've been more than just a friend.</p>
+                    <p>You've been a constant source of joy, laughter, and inspiration.</p>
+                    <p>This journey — this story — is just a small reflection of what you mean to me.</p>
+                    <p>Thank you for being part of my life.</p>
+                    <p>Thank you for being YOU.</p>
+                    <div class="signature">With love,<br />Your Charishma ❤️</div>
+                </div>
+            </div>
+
+            <!-- Final Message -->
+            <div class="final-message">
+                <span class="heart-icon">❤️</span>
+                <div class="main-title">
+                    Thank you
+                    <span class="highlight">for being</span>
+                    YOU.
+                </div>
+                <p class="belated-text">
+                    <span class="cake-emoji">🎂</span> Happy Belated Birthday <span class="cake-emoji">🎂</span>
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="share-btn" onclick="shareStory()">
+                    📤 Share This Story
+                </button>
+                <button class="restart-btn" onclick="window.location.href='index.html'">
+                    🔄 Start the Story Again
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+    <script>
+        // Create lanterns
+        function createLanterns() {
+            const container = document.getElementById('lanterns');
+            for (let i = 0; i < 12; i++) {
+                const lantern = document.createElement('div');
+                lantern.className = 'lantern';
+                lantern.style.left = Math.random() * 100 + '%';
+                lantern.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                lantern.style.animationDelay = (Math.random() * 10) + 's';
+                lantern.style.width = (Math.random() * 20 + 30) + 'px';
+                lantern.style.height = (Math.random() * 25 + 40) + 'px';
+                container.appendChild(lantern);
+            }
+        }
+        createLanterns();
+
+        // Gift opening function
+        let isOpened = false;
+
+        function openGift() {
+            if (isOpened) return;
+
+            const giftBox = document.getElementById('giftBox');
+            const letter = document.getElementById('letterReveal');
+
+            giftBox.classList.add('opened');
+            isOpened = true;
+
+            // Confetti burst
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            setTimeout(() => {
+                confetti({
+                    particleCount: 100,
+                    spread: 50,
+                    origin: { x: 0.2, y: 0.6 }
+                });
+                confetti({
+                    particleCount: 100,
+                    spread: 50,
+                    origin: { x: 0.8, y: 0.6 }
+                });
+            }, 300);
+
+            // Show letter after delay
+            setTimeout(() => {
+                letter.classList.add('active');
+                letter.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                // More confetti
+                setTimeout(() => {
+                    for (let i = 0; i < 8; i++) {
+                        setTimeout(() => {
+                            confetti({
+                                particleCount: 40,
+                                spread: 50,
+                                origin: {
+                                    x: Math.random(),
+                                    y: Math.random() * 0.5
+                                }
+                            });
+                        }, i * 200);
+                    }
+                }, 500);
+            }, 1500);
+        }
+
+        // Auto-open gift after 2 seconds (with a small delay)
+        setTimeout(openGift, 2000);
+
+        // Fireworks animation
+        function launchFireworks() {
+            const duration = 8 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    startVelocity: 25,
+                    spread: 300,
+                    origin: { x: Math.random(), y: Math.random() * 0.4 }
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            })();
+        }
+
+        setTimeout(launchFireworks, 3000);
+
+        // Share function
+        function shareStory() {
+            const url = window.location.href;
+            const text = '🎂 I just received the most amazing birthday story! ✨';
+
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Birthday Story',
+                    text: text,
+                    url: url
+                }).catch(() => {});
+            } else {
+                // Fallback: Copy to clipboard
+                navigator.clipboard.writeText(url).then(() => {
+                    alert('📋 Link copied! Share it with your friends!');
+                }).catch(() => {
+                    prompt('Copy this link:', url);
+                });
+            }
+        }
+
+        // Trigger confetti on share button click
+        document.querySelector('.share-btn').addEventListener('click', function() {
+            confetti({
+                particleCount: 80,
+                spread: 60,
+                origin: { y: 0.5 }
+            });
+        });
+    </script>
+</body>
+</html>

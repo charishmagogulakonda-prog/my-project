@@ -1,0 +1,339 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Memories - Gallery</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a0a2e, #1a1a4e, #2d1b3d);
+            min-height: 100vh;
+            font-family: 'Georgia', serif;
+            padding: 40px 20px;
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-title {
+            text-align: center;
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #f093fb, #f5576c, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(245, 87, 108, 0.3)); }
+            50% { filter: drop-shadow(0 0 30px rgba(245, 87, 108, 0.6)); }
+        }
+
+        .gallery-subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.2rem;
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .gallery-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .gallery-card .image-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-card .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .gallery-card:hover .overlay {
+            opacity: 1;
+        }
+
+        .gallery-card .overlay-text {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .gallery-card .caption {
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            font-size: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Modal for enlarged image */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(102, 126, 234, 0.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: white;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-caption {
+            color: white;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2rem;
+        }
+
+        .next-btn {
+            display: block;
+            margin: 50px auto 20px;
+            padding: 15px 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+            letter-spacing: 2px;
+        }
+
+        .next-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(102, 126, 234, 0.5);
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .gallery-title {
+                font-size: 2rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .gallery-card .image-wrapper {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="gallery-container">
+        <h1 class="gallery-title" data-aos="fade-down">📸 Our Memories</h1>
+        <p class="gallery-subtitle" data-aos="fade-up">Every picture tells a story of us</p>
+
+        <div class="gallery-grid">
+            <!-- Card 1 -->
+            <div class="gallery-card" data-aos="flip-left" data-aos-delay="100">
+                <div class="image-wrapper">
+                    <img src="images/pic1.jpg" alt="First Meeting" />
+                    <div class="overlay">
+                        <span class="overlay-text">✨ Click to enlarge</span>
+                    </div>
+                </div>
+                <div class="caption">"The day our story began"</div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="gallery-card" data-aos="flip-left" data-aos-delay="200">
+                <div class="image-wrapper">
+                    <img src="images/pic4.jpg" alt="Best Memory" />
+                    <div class="overlay">
+                        <span class="overlay-text">✨ Click to enlarge</span>
+                    </div>
+                </div>
+                <div class="caption">"Laughter that echoes forever"</div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="gallery-card" data-aos="flip-left" data-aos-delay="300">
+                <div class="image-wrapper">
+                    <img src="images/pic5.jpg" alt="Funny Moments" />
+                    <div class="overlay">
+                        <span class="overlay-text">✨ Click to enlarge</span>
+                    </div>
+                </div>
+                <div class="caption">"The moments that made us laugh"</div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="gallery-card" data-aos="flip-left" data-aos-delay="400">
+                <div class="image-wrapper">
+                    <img src="images/pic3.jpg" alt="Late Night Talks" />
+                    <div class="overlay">
+                        <span class="overlay-text">✨ Click to enlarge</span>
+                    </div>
+                </div>
+                <div class="caption">"Deep conversations under the stars"</div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="gallery-card" data-aos="flip-left" data-aos-delay="500">
+                <div class="image-wrapper">
+                    <img src="images/pic2.jpg" alt="Adventures" />
+                    <div class="overlay">
+                        <span class="overlay-text">✨ Click to enlarge</span>
+                    </div>
+                </div>
+                <div class="caption">"Every adventure with you is special"</div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="gallery-card" data-aos="flip-left" data-aos-delay="600">
+                <div class="image-wrapper">
+                    <img src="images/pic6.jpg" alt="Forever Friends" />
+                    <div class="overlay">
+                        <span class="overlay-text">✨ Click to enlarge</span>
+                    </div>
+                </div>
+                <div class="caption">"Friendship that lasts forever"</div>
+            </div>
+        </div>
+
+        <button class="next-btn" onclick="window.location.href='wish.html'">
+            Continue to Birthday Wish 🎂
+        </button>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="imageModal">
+        <span class="modal-close" onclick="closeModal()">×</span>
+        <img class="modal-content" id="modalImage" src="" alt="Enlarged image" />
+        <div class="modal-caption" id="modalCaption"></div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Modal functionality
+        document.querySelectorAll('.gallery-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const img = this.querySelector('img');
+                const caption = this.querySelector('.caption').textContent;
+                const modal = document.getElementById('imageModal');
+                const modalImg = document.getElementById('modalImage');
+                const modalCaption = document.getElementById('modalCaption');
+                
+                modalImg.src = img.src;
+                modalCaption.textContent = caption;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function closeModal() {
+            document.getElementById('imageModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Close modal clicking outside
+        document.getElementById('imageModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Secret Letter</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+    <div class="letter-container">
+        <div class="envelope" id="envelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-body">
+                <div class="seal">💌</div>
+            </div>
+            <button class="btn open-btn" onclick="openLetter()">Open Letter</button>
+        </div>
+        
+        <div class="letter-content" id="letterContent" style="display: none;">
+            <div class="paper">
+                <h2>Hi...</h2>
+                <p>Before we begin,</p>
+                <p>I owe you an apology.</p>
+                <p>I missed one of the most important days of the year for a reason.</p>
+                <p>Instead of a late message,</p>
+                <p>I decided to make something that lasts longer.</p>
+                <p style="margin-top: 30px; font-style: italic;">— Your Charishma</p>
+                <button class="btn continue-btn" onclick="window.location.href='gallery.html'">
+                    Continue →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openLetter() {
+            const envelope = document.getElementById('envelope');
+            const letter = document.getElementById('letterContent');
+            
+            envelope.style.animation = 'unfold 1s forwards';
+            
+            setTimeout(() => {
+                envelope.style.display = 'none';
+                letter.style.display = 'block';
+                letter.style.animation = 'fadeInUp 1s forwards';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

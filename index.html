@@ -1,0 +1,57 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Every friendship has a story...</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div id="loading-screen">
+        <div id="star-container">
+            <div id="central-dot"></div>
+        </div>
+        <div id="typing-text"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="js/confetti.js"></script>
+    <script>
+        // Typing effect
+        const typed = new Typed('#typing-text', {
+            strings: [
+                'Every friendship has a story...',
+                'This is ours.'
+            ],
+            typeSpeed: 50,
+            backSpeed: 30,
+            backDelay: 2000,
+            loop: false,
+            onComplete: () => {
+                // Create stars
+                createStars();
+                // Redirect after 3 seconds
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 3000);
+            }
+        });
+
+        function createStars() {
+            const container = document.getElementById('star-container');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(star);
+            }
+            // Add glow effect to central dot
+            document.getElementById('central-dot').classList.add('glow');
+        }
+    </script>
+</body>
+</html>

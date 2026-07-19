@@ -1,0 +1,96 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Birthday Story</title>
+    <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <div class="login-container">
+        <div class="login-card glass-card">
+            <h1>🔐</h1>
+            <h2>Enter the Story</h2>
+            <p class="subtitle">This story belongs to someone special ❤️</p>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="Enter your name" required />
+                </div>
+                
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter your birthday (DDMMYYYY)" required />
+                </div>
+                
+                <button type="submit" class="btn">Unlock Story 🚪</button>
+                <p id="error-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script>
+        // Particles.js configuration
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80 },
+                color: { value: '#ffffff' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.5 },
+                size: { value: 3 },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: 'none',
+                    random: false,
+                    straight: false,
+                    out_mode: 'out'
+                }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: {
+                    onhover: {
+                        enable: true,
+                        mode: 'repulse'
+                    }
+                }
+            }
+        });
+
+        // Login validation
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const errorMsg = document.getElementById('error-message');
+            
+            // REPLACE "HisName" with actual friend's name
+            // REPLACE "DDMMYYYY" with actual date of birth
+            if (username === "chandu" && password === "02072004") {
+                errorMsg.style.color = '#4ade80';
+                errorMsg.textContent = '✅ Welcome! Opening the story...';
+                
+                // Redirect after door animation
+                setTimeout(() => {
+                    window.location.href = 'story.html';
+                }, 1500);
+            } else {
+                errorMsg.style.color = '#ef4444';
+                errorMsg.textContent = '❌ This story belongs to someone special ❤️';
+                
+                // Shake animation
+                document.querySelector('.login-card').style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    document.querySelector('.login-card').style.animation = '';
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>
